@@ -18,6 +18,7 @@ package com.ichi2.anki.browser
 import android.app.Dialog
 import android.content.res.Configuration
 import android.os.Bundle
+import android.text.InputFilter
 import android.view.WindowManager
 import androidx.appcompat.app.AlertDialog
 import androidx.core.os.bundleOf
@@ -53,6 +54,9 @@ class RepositionCardFragment : DialogFragment() {
             TR.browsingStartPosition().removeSuffix(":")
         binding.stepInputLayout.hint =
             TR.browsingStep().removeSuffix(":")
+
+        binding.startInputEditText.filters = arrayOf(InputFilter.LengthFilter(5))
+        binding.stepInputEditText.filters = arrayOf(InputFilter.LengthFilter(5))
 
         binding.startInputEditText.requestFocus()
         binding.startInputEditText.selectAll()
